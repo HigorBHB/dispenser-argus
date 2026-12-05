@@ -1,0 +1,14 @@
+# Firebase CLI cache
+.firebase/
+
+# Estado local do servidor de desenvolvimento
+local-module-state.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

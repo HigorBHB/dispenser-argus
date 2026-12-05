@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argus | Configuracoes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <nav class="max-w-3xl mx-auto px-6 py-3 flex flex-wrap gap-2 text-sm justify-center">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Inicio</a>
+      <a href="dash.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Painel</a>
+      <a href="funcionario.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Funcionarios</a>
+      <a href="cadastro.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Cadastro</a>
+      <a href="eventos.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Eventos</a>
+      <a href="livestatus.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">LiveStatus</a>
+      <a href="testes.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Testes</a>
+      <a href="configuracoes.html" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 font-medium">Configuracoes</a>
+      <a href="importar-dados.html" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Importar</a>
+    </nav>
+  </header>
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <h1 class="text-3xl font-bold mb-2">Configuracoes</h1>
+    <p class="text-slate-600 mb-8">Escolha qual modo de comunicacao sera usado nos testes de ping.</p>
+
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-lg font-semibold mb-4">Modo de Ping</h2>
+
+      <div class="space-y-3">
+        <label class="flex items-center gap-3 p-3 border rounded-xl cursor-pointer hover:bg-slate-50">
+          <input id="modeLocal" name="pingMode" type="radio" value="local" class="w-4 h-4" />
+          <div>
+            <p class="font-medium">Local (Serial)</p>
+            <p class="text-sm text-slate-600">Baixa latencia, ideal para teste rapido no mesmo computador.</p>
+          </div>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 border rounded-xl cursor-pointer hover:bg-slate-50">
+          <input id="modeWeb" name="pingMode" type="radio" value="web" class="w-4 h-4" />
+          <div>
+            <p class="font-medium">Web (Rede)</p>
+            <p class="text-sm text-slate-600">Separado para uso via rede (configuracao sera feita depois).</p>
+          </div>
+        </label>
+      </div>
+
+      <p id="configStatus" class="text-sm text-slate-600 mt-4"></p>
+    </section>
+
+    <div class="mt-8 flex gap-3">
+      <a href="testes.html" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors">Ir para Testes</a>
+      <a href="dash.html" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition-colors">Voltar ao Painel</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { getPingMode, setPingMode } from "./ping/config.js";
+
+    const modeLocal = document.getElementById("modeLocal");
+    const modeWeb = document.getElementById("modeWeb");
+    const status = document.getElementById("configStatus");
+
+    function renderStatus(mode) {
+      status.textContent = mode === "local"
+        ? "Modo atual: Local (Serial)."
+        : "Modo atual: Web (Rede).";
+    }
+
+    const currentMode = getPingMode();
+    modeLocal.checked = currentMode === "local";
+    modeWeb.checked = currentMode === "web";
+    renderStatus(currentMode);
+
+    [modeLocal, modeWeb].forEach((input) => {
+      input.addEventListener("change", () => {
+        setPingMode(input.value);
+        renderStatus(input.value);
+      });
+    });
+  </script>
+</body>
+</html>

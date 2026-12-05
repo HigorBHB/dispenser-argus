@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argus | Testes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <main class="max-w-2xl mx-auto px-6 py-12">
+    <a href="index.html" class="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-100 transition-colors">
+      Inicio
+    </a>
+
+    <h1 class="text-3xl font-bold mb-2">Pagina de Testes</h1>
+    <p class="text-slate-600 mb-8">
+      Valida token e testa leitura de digital no sensor R503 via Firebase
+      (<code class="text-xs bg-slate-100 px-1 rounded">/devices/&lt;deviceId&gt;/commands/latest</code>).
+    </p>
+
+    <section class="mb-6 bg-white border border-slate-200 rounded-2xl p-5">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-3">Comunicacao (firebase-config.js)</p>
+      <dl class="text-sm space-y-2 text-slate-700">
+        <div class="flex flex-wrap gap-x-2"><dt class="text-slate-500">Database:</dt><dd><code id="cfgDbUrl" class="text-xs bg-slate-100 px-1 rounded">—</code></dd></div>
+        <div class="flex flex-wrap gap-x-2"><dt class="text-slate-500">Device ID:</dt><dd><code id="cfgDeviceId" class="text-xs bg-slate-100 px-1 rounded">—</code></dd></div>
+        <div class="flex flex-wrap gap-x-2"><dt class="text-slate-500">Token:</dt><dd id="cfgTokenStatus" class="font-medium">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="mb-6 bg-white border border-slate-200 rounded-2xl p-5">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Testes nas Rules (RTDB)</p>
+      <p class="text-sm text-slate-600 mb-4">
+        Verifica se o Firebase aceita ou rejeita escritas em <code class="text-xs bg-slate-100 px-1 rounded">commands/latest</code>
+        conforme o campo <code class="text-xs bg-slate-100 px-1 rounded">token</code> no JSON.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button id="btnTestTokenValid" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors">
+          Token correto (PUT)
+        </button>
+        <button id="btnTestTokenInvalid" type="button" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-colors">
+          Token invalido (PUT)
+        </button>
+        <button id="btnTestTokenMissing" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700 transition-colors">
+          Sem token (PUT)
+        </button>
+      </div>
+    </section>
+
+    <section class="mb-6 bg-white border border-slate-200 rounded-2xl p-5">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Teste no ESP32 (via Firebase)</p>
+      <p class="text-sm text-slate-600 mb-4">
+        Envia comando <code class="text-xs bg-slate-100 px-1 rounded">LED</code> com token valido e aguarda ACK.
+        Se o ESP tiver token diferente das Rules, o PUT pode passar mas o ACK devolve
+        <code class="text-xs bg-slate-100 px-1 rounded">TOKEN_INVALID</code>.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button id="btnTestEspToken" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors">
+          LED + aguardar ACK
+        </button>
+        <button id="btnReadAck" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition-colors">
+          Ler lastAck
+        </button>
+        <button id="btnRunAll" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white font-semibold hover:bg-violet-700 transition-colors">
+          Executar todos
+        </button>
+      </div>
+    </section>
+
+    <section class="mb-6 bg-white border border-slate-200 rounded-2xl p-5">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Teste de digital (R503 via Firebase)</p>
+      <p class="text-sm text-slate-600 mb-4">
+        Envia <code class="text-xs bg-slate-100 px-1 rounded">R503_FINGER</code> com o token de <code class="text-xs bg-slate-100 px-1 rounded">firebase-config.js</code>.
+        O ESP32 aguarda ate ~8 s por um dedo no sensor e responde em
+        <code class="text-xs bg-slate-100 px-1 rounded">status/lastAck</code>.
+        <strong class="text-slate-800"> Coloque o dedo assim que clicar no botao.</strong>
+      </p>
+      <button id="btnTestReadFinger" type="button" class="px-6 py-3 rounded-xl bg-teal-600 text-white font-semibold hover:bg-teal-700 transition-colors">
+        Ler digital (R503)
+      </button>
+      <div
+        id="fingerFeedback"
+        class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+        role="status"
+        aria-live="polite"
+      >
+        <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Resultado da leitura</p>
+        <p id="fingerFeedbackLine" class="text-sm font-medium text-slate-500">
+          Clique em &quot;Ler digital&quot; e coloque o dedo no sensor R503.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-xs uppercase tracking-wider text-slate-500">Resultados</p>
+        <button id="btnClearLog" type="button" class="text-xs px-3 py-1 rounded-lg border border-slate-300 hover:bg-slate-100">
+          Limpar
+        </button>
+      </div>
+      <div id="summary" class="mb-3 text-sm font-medium text-slate-600">Aguardando testes.</div>
+      <pre id="log" class="text-xs bg-slate-900 text-slate-100 rounded-xl p-4 min-h-[12rem] max-h-96 overflow-auto whitespace-pre-wrap">Pronto.</pre>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js?v=20260618-009"></script>
+  <script src="app.js?v=20260618-010"></script>
+  <script>
+    (() => {
+      const logEl = document.getElementById("log");
+      const summaryEl = document.getElementById("summary");
+
+      let passCount = 0;
+      let failCount = 0;
+
+      function normalizeUrl(value) {
+        return String(value || "").trim().replace(/\/+$/, "");
+      }
+
+      function log(text) {
+        const t = new Date().toLocaleTimeString("pt-BR");
+        logEl.textContent += `[${t}] ${text}\n`;
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      function updateSummary() {
+        const total = passCount + failCount;
+        if (total === 0) {
+          summaryEl.textContent = "Aguardando testes.";
+          summaryEl.className = "mb-3 text-sm font-medium text-slate-600";
+          return;
+        }
+        summaryEl.textContent = `${passCount} passou · ${failCount} falhou · ${total} total`;
+        summaryEl.className =
+          "mb-3 text-sm font-medium " +
+          (failCount === 0 ? "text-emerald-700" : "text-rose-700");
+      }
+
+      function recordResult(name, ok, detail) {
+        if (ok) passCount += 1;
+        else failCount += 1;
+        log(`${ok ? "PASS" : "FAIL"} — ${name}`);
+        if (detail) log(`       ${detail}`);
+        updateSummary();
+        return ok;
+      }
+
+      function getConnection() {
+        const AD = window.ArgusData;
+        if (AD && typeof AD.getRtdConnection === "function") {
+          return AD.getRtdConnection();
+        }
+        const cfg = window.ARGUS_FIREBASE_CONFIG || {};
+        return {
+          dbUrl: normalizeUrl(cfg.databaseURL || cfg.databaseUrl || ""),
+          deviceId: String(cfg.rtdDeviceId || window.ARGUS_RTD_DEVICE_ID || "esp32-01").trim(),
+          token: String(cfg.rtdCommandToken || window.ARGUS_RTD_COMMAND_TOKEN || "").trim(),
+        };
+      }
+
+      function ensureRtdReady() {
+        const AD = window.ArgusData;
+        if (AD && typeof AD.assertRtdConfigured === "function") {
+          return AD.assertRtdConfigured();
+        }
+        const conn = getConnection();
+        const missing = [];
+        if (!conn.dbUrl) missing.push("databaseURL");
+        if (!conn.deviceId) missing.push("rtdDeviceId");
+        if (!conn.token) missing.push("rtdCommandToken");
+        if (missing.length) {
+          throw new Error(
+            `RTDB incompleto (falta: ${missing.join(", ")}). Recarregue com Ctrl+F5. Confira firebase-config.js.`
+          );
+        }
+        return conn;
+      }
+
+      function renderConfigStatus() {
+        const { dbUrl, deviceId, token } = getConnection();
+        const dbEl = document.getElementById("cfgDbUrl");
+        const devEl = document.getElementById("cfgDeviceId");
+        const tokEl = document.getElementById("cfgTokenStatus");
+        if (dbEl) dbEl.textContent = dbUrl || "(ausente)";
+        if (devEl) devEl.textContent = deviceId || "(ausente)";
+        if (tokEl) {
+          tokEl.textContent = token ? "configurado em firebase-config.js" : "AUSENTE — defina ARGUS_RTD_COMMAND_TOKEN";
+          tokEl.className = "font-medium " + (token ? "text-emerald-700" : "text-rose-700");
+        }
+      }
+
+      function buildPath(dbUrl, deviceId, suffix) {
+        return `${dbUrl}/devices/${encodeURIComponent(deviceId)}/${suffix}.json`;
+      }
+
+      async function putCommand(opts) {
+        const { dbUrl, deviceId, token, includeToken, commandName } = opts;
+        const commandId = `tok-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const url = buildPath(dbUrl, deviceId, "commands/latest");
+        const payload = {
+          id: commandId,
+          command: commandName || "LED",
+          createdAt: Date.now(),
+        };
+        if (includeToken !== false) {
+          payload.token = token;
+        }
+
+        log(`PUT ${url}`);
+        log(`    payload: ${JSON.stringify(payload)}`);
+
+        const response = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.text().catch(() => "");
+        return { response, body, commandId, url };
+      }
+
+      async function testTokenValid() {
+        const { dbUrl, deviceId, token } = getConnection();
+        if (!dbUrl || !deviceId || !token) {
+          recordResult("Token correto (PUT)", false, "Preencha databaseURL, deviceId e token.");
+          return false;
+        }
+        try {
+          const { response, body } = await putCommand({ dbUrl, deviceId, token, commandName: "LED" });
+          const ok = response.ok;
+          recordResult(
+            "Token correto (PUT)",
+            ok,
+            `HTTP ${response.status} ${response.statusText}${body ? " — " + body : ""}`
+          );
+          if (!ok && (response.status === 401 || response.status === 403)) {
+            log("       Dica: Rules rejeitaram o token. Confira database.rules.json e o valor no ESP.");
+          }
+          return ok;
+        } catch (error) {
+          recordResult("Token correto (PUT)", false, error && error.message ? error.message : String(error));
+          return false;
+        }
+      }
+
+      async function testTokenInvalid() {
+        const { dbUrl, deviceId, token } = getConnection();
+        if (!dbUrl || !deviceId) {
+          recordResult("Token invalido (PUT)", false, "Preencha databaseURL e deviceId.");
+          return false;
+        }
+        const badToken = token ? `${token}-INVALID` : "token-invalido-de-teste";
+        try {
+          const { response, body } = await putCommand({
+            dbUrl,
+            deviceId,
+            token: badToken,
+            commandName: "LED",
+          });
+          const ok = !response.ok && (response.status === 401 || response.status === 403);
+          recordResult(
+            "Token invalido (PUT)",
+            ok,
+            ok
+              ? `Rejeitado como esperado (HTTP ${response.status}).`
+              : `Esperava 401/403, recebeu HTTP ${response.status}. ${body || ""}`
+          );
+          return ok;
+        } catch (error) {
+          recordResult("Token invalido (PUT)", false, error && error.message ? error.message : String(error));
+          return false;
+        }
+      }
+
+      async function testTokenMissing() {
+        const { dbUrl, deviceId } = getConnection();
+        if (!dbUrl || !deviceId) {
+          recordResult("Sem token (PUT)", false, "Preencha databaseURL e deviceId.");
+          return false;
+        }
+        try {
+          const { response, body } = await putCommand({
+            dbUrl,
+            deviceId,
+            token: "",
+            includeToken: false,
+            commandName: "LED",
+          });
+          const ok = !response.ok && (response.status === 401 || response.status === 403);
+          recordResult(
+            "Sem token (PUT)",
+            ok,
+            ok
+              ? `Rejeitado como esperado (HTTP ${response.status}).`
+              : `Esperava 401/403, recebeu HTTP ${response.status}. ${body || ""}`
+          );
+          return ok;
+        } catch (error) {
+          recordResult("Token invalido (PUT)", false, error && error.message ? error.message : String(error));
+          return false;
+        }
+      }
+
+      async function waitForAck(dbUrl, deviceId, commandId, timeoutMs, commandNames) {
+        const url = buildPath(dbUrl, deviceId, "status/lastAck");
+        const wantCmds = new Set(
+          (commandNames && commandNames.length ? commandNames : []).map((c) => String(c).toUpperCase())
+        );
+        const deadline = Date.now() + (timeoutMs || 15000);
+        while (Date.now() < deadline) {
+          const response = await fetch(url, { method: "GET", cache: "no-store" });
+          const raw = await response.text().catch(() => "");
+          if (response.ok && raw && raw !== "null") {
+            try {
+              const json = JSON.parse(raw);
+              const ackCmd = String(json.command || "").trim().toUpperCase();
+              const cmdOk = wantCmds.size === 0 || wantCmds.has(ackCmd);
+              if (json.commandId === commandId && cmdOk) return json;
+            } catch (_e) {
+              /* continua */
+            }
+          }
+          await new Promise((r) => setTimeout(r, 300));
+        }
+        return null;
+      }
+
+      function setFingerFeedback(tone, line) {
+        const box = document.getElementById("fingerFeedback");
+        const lineEl = document.getElementById("fingerFeedbackLine");
+        if (!lineEl) return;
+        lineEl.textContent = line;
+        if (!box) return;
+        const tones = {
+          idle: "border-slate-200 bg-slate-50",
+          loading: "border-amber-200 bg-amber-50",
+          ok: "border-emerald-200 bg-emerald-50",
+          warn: "border-sky-200 bg-sky-50",
+          error: "border-rose-200 bg-rose-50",
+        };
+        const textTones = {
+          idle: "text-slate-600",
+          loading: "text-amber-900",
+          ok: "text-emerald-900",
+          warn: "text-sky-900",
+          error: "text-rose-900",
+        };
+        box.className = "mt-4 rounded-xl border px-4 py-3 " + (tones[tone] || tones.idle);
+        lineEl.className = "text-sm font-medium " + (textTones[tone] || textTones.idle);
+      }
+
+      function describeFingerAck(ack) {
+        const msgRaw = String(ack.message || "").trim();
+        const msg = msgRaw.toUpperCase();
+        const finger = String(ack.r503Finger || ack.r307Finger || "").toUpperCase();
+        const detail = String(ack.detail || "");
+        const hint = String(ack.hint || "").trim();
+        const fid = ack.fingerprintId != null ? String(ack.fingerprintId) : "";
+
+        if (msg === "TOKEN_INVALID") {
+          return { tone: "error", text: "Token invalido — o ESP rejeitou o comando." };
+        }
+        if (ack.ok === true && fid) {
+          const conf = ack.confidence != null ? ` (confianca ${ack.confidence})` : "";
+          return { tone: "ok", text: `Digital reconhecida: ${fid}${conf}` };
+        }
+        if (msg === "SENSOR_NOT_FOUND") {
+          return {
+            tone: "warn",
+            text: hint || "Sensor R503 nao respondeu — verifique UART, cabo e alimentacao 3V3.",
+          };
+        }
+        if (msg === "DEDO_NAO_CONECTADO" || finger === "NONE") {
+          return { tone: "warn", text: "Nenhum dedo detetado no sensor (timeout ~4 s)." };
+        }
+        if (msg === "IMAGE2TZ_FAILED" || msg === "IMAGE_ERROR") {
+          return { tone: "warn", text: "Dedo detetado, mas a imagem ficou fraca ou ilegivel." };
+        }
+        if (msg === "DEDO_NAO_CADASTRADO" || finger === "DETECTED" || (finger === "ERROR" && detail.indexOf("NO_MATCH") >= 0)) {
+          return { tone: "warn", text: "Dedo no sensor, mas nao cadastrado no modulo R503." };
+        }
+        if (msg === "R503_FINGER_ERROR" || msg === "R307_FINGER_ERROR") {
+          if (detail.indexOf("NO_MATCH") >= 0 || detail.indexOf("DB_RANGE") >= 0) {
+            return { tone: "warn", text: "Dedo no sensor, mas nao cadastrado no modulo R503." };
+          }
+          return { tone: "error", text: hint || `Erro no leitor: ${detail || msgRaw}` };
+        }
+        if (hint) {
+          return { tone: "warn", text: hint };
+        }
+        return { tone: ack.ok ? "ok" : "error", text: msgRaw || "Resposta desconhecida do ESP." };
+      }
+
+      async function testReadFinger() {
+        setFingerFeedback("loading", "Comando enviado — coloque o dedo no sensor R503…");
+        log("=== Ler digital (R503_FINGER) ===");
+        try {
+          ensureRtdReady();
+          const AD = window.ArgusData;
+          if (AD && typeof AD.runRemoteFpFinger === "function") {
+            const run = await AD.runRemoteFpFinger();
+            if (!run.ok) {
+              setFingerFeedback("error", `Falha: ${run.error}`);
+              log(`Erro: ${run.error}`);
+              return false;
+            }
+            log(`Comando enviado: R503_FINGER id=${run.sent.commandId}`);
+            if (!run.ack) {
+              setFingerFeedback("error", "Timeout — sem resposta do ESP (offline ou modulo sem resposta).");
+              log("Timeout aguardando lastAck para R503_FINGER.");
+              return false;
+            }
+            log(`       ACK: ${JSON.stringify(run.ack)}`);
+            const desc = describeFingerAck(run.ack);
+            setFingerFeedback(desc.tone, desc.text);
+            log(`Resultado: ${desc.text}`);
+            if (typeof AD.summarizeFingerprintReadForUi === "function") {
+              const summary = await AD.summarizeFingerprintReadForUi(run.ack);
+              summary.lines.slice(1).forEach((line) => log(`       ${line}`));
+              if (summary.displayText && summary.displayText !== desc.text) {
+                setFingerFeedback(desc.tone, summary.displayText);
+              }
+            }
+            return desc.tone === "ok";
+          }
+
+          const { dbUrl, deviceId, token } = getConnection();
+          const { response, commandId, body } = await putCommand({
+            dbUrl,
+            deviceId,
+            token,
+            commandName: "R503_FINGER",
+          });
+          if (!response.ok) {
+            setFingerFeedback("error", `Falha ao enviar comando (HTTP ${response.status}).`);
+            log(`PUT falhou: HTTP ${response.status} ${body || ""}`);
+            return false;
+          }
+          log(`       Aguardando ACK para ${commandId} (ate ~40 s)…`);
+          const ack = await waitForAck(dbUrl, deviceId, commandId, 40000, ["R503_FINGER", "R307_FINGER"]);
+          if (!ack) {
+            setFingerFeedback("error", "Timeout — sem resposta do ESP (offline ou modulo sem resposta).");
+            log("Timeout aguardando lastAck para R503_FINGER.");
+            return false;
+          }
+          log(`       ACK: ${JSON.stringify(ack)}`);
+          const desc = describeFingerAck(ack);
+          setFingerFeedback(desc.tone, desc.text);
+          log(`Resultado: ${desc.text}`);
+          return desc.tone === "ok";
+        } catch (error) {
+          const msg = error && error.message ? error.message : String(error);
+          setFingerFeedback("error", `Falha: ${msg}`);
+          log(`Erro: ${msg}`);
+          return false;
+        }
+      }
+
+      async function testEspToken() {
+        const { dbUrl, deviceId, token } = getConnection();
+        if (!dbUrl || !deviceId || !token) {
+          recordResult("LED + ACK (ESP)", false, "Preencha databaseURL, deviceId e token.");
+          return false;
+        }
+        try {
+          const { response, commandId } = await putCommand({ dbUrl, deviceId, token, commandName: "LED" });
+          if (!response.ok) {
+            recordResult("LED + ACK (ESP)", false, `PUT falhou: HTTP ${response.status}`);
+            return false;
+          }
+          log(`       Aguardando ACK para ${commandId}…`);
+          const ack = await waitForAck(dbUrl, deviceId, commandId, 18000);
+          if (!ack) {
+            recordResult("LED + ACK (ESP)", false, "Timeout — ESP offline ou sem polling.");
+            return false;
+          }
+          log(`       ACK: ${JSON.stringify(ack)}`);
+          const msg = String(ack.message || "").toUpperCase();
+          if (msg === "TOKEN_INVALID") {
+            recordResult(
+              "LED + ACK (ESP)",
+              false,
+              "ESP rejeitou o token (TOKEN_INVALID). Alinhe firebaseToken no firmware com as Rules."
+            );
+            return false;
+          }
+          const ok = ack.ok === true || msg.includes("LED") || ack.command === "LED";
+          recordResult(
+            "LED + ACK (ESP)",
+            ok,
+            ok ? "ESP aceitou o comando com token valido." : `Resposta inesperada: ${ack.message || "desconhecida"}`
+          );
+          return ok;
+        } catch (error) {
+          recordResult("LED + ACK (ESP)", false, error && error.message ? error.message : String(error));
+          return false;
+        }
+      }
+
+      async function readAck() {
+        const { dbUrl, deviceId } = getConnection();
+        if (!dbUrl || !deviceId) {
+          log("Preencha databaseURL e deviceId.");
+          return;
+        }
+        const url = buildPath(dbUrl, deviceId, "status/lastAck");
+        log(`GET ${url}`);
+        try {
+          const response = await fetch(url, { method: "GET", cache: "no-store" });
+          const raw = await response.text().catch(() => "");
+          log(`HTTP ${response.status} — ${raw && raw !== "null" ? raw : "(vazio)"}`);
+        } catch (error) {
+          log(`Erro: ${error && error.message ? error.message : error}`);
+        }
+      }
+
+      async function runAll() {
+        passCount = 0;
+        failCount = 0;
+        logEl.textContent = "";
+        log("=== Inicio da bateria de testes de token ===");
+        await testTokenValid();
+        await testTokenInvalid();
+        await testTokenMissing();
+        await testEspToken();
+        log("=== Fim da bateria ===");
+      }
+
+      function setBusy(busy) {
+        document.querySelectorAll("button").forEach((btn) => {
+          btn.disabled = busy;
+          btn.classList.toggle("opacity-60", busy);
+          btn.classList.toggle("cursor-wait", busy);
+        });
+      }
+
+      renderConfigStatus();
+
+      document.getElementById("btnClearLog")?.addEventListener("click", () => {
+        logEl.textContent = "Pronto.\n";
+        passCount = 0;
+        failCount = 0;
+        updateSummary();
+      });
+
+      document.getElementById("btnTestTokenValid")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await testTokenValid(); } finally { setBusy(false); }
+      });
+      document.getElementById("btnTestTokenInvalid")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await testTokenInvalid(); } finally { setBusy(false); }
+      });
+      document.getElementById("btnTestTokenMissing")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await testTokenMissing(); } finally { setBusy(false); }
+      });
+      document.getElementById("btnTestEspToken")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await testEspToken(); } finally { setBusy(false); }
+      });
+      document.getElementById("btnReadAck")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await readAck(); } finally { setBusy(false); }
+      });
+      document.getElementById("btnRunAll")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await runAll(); } finally { setBusy(false); }
+      });
+      document.getElementById("btnTestReadFinger")?.addEventListener("click", async () => {
+        setBusy(true);
+        try { await testReadFinger(); } finally { setBusy(false); }
+      });
+    })();
+  </script>
+</body>
+</html>

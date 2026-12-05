@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#414755",
+            "on-secondary-container": "#00616d",
+            "primary": "#0058bc",
+            "on-error-container": "#93000a",
+            "primary-container": "#0070eb",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "primary-fixed-dim": "#adc6ff",
+            "tertiary-fixed-dim": "#ffb595",
+            "on-secondary-fixed": "#001f24",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed": "#ffdbcc",
+            "inverse-surface": "#2d3133",
+            "on-error": "#ffffff",
+            "surface-tint": "#005bc1",
+            "error": "#ba1a1a",
+            "outline-variant": "#c1c6d7",
+            "outline": "#717786",
+            "background": "#f7f9fb",
+            "surface-container-high": "#e6e8ea",
+            "secondary-container": "#00e3fd",
+            "on-primary-container": "#fefcff",
+            "inverse-primary": "#adc6ff",
+            "on-primary-fixed-variant": "#004493",
+            "secondary": "#006875",
+            "tertiary": "#9e3d00",
+            "surface-dim": "#d8dadc",
+            "on-primary-fixed": "#001a41",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c64f00",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#351000",
+            "surface-container-low": "#f2f4f6",
+            "surface": "#f7f9fb",
+            "primary-fixed": "#d8e2ff",
+            "secondary-fixed-dim": "#00daf3",
+            "on-secondary-fixed-variant": "#004f58",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "on-surface": "#191c1e",
+            "on-tertiary-fixed-variant": "#7c2e00",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e0e3e5",
+            "surface-container-highest": "#e0e3e5",
+            "secondary-fixed": "#9cf0ff",
+            "on-background": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-md": "16px",
+            "unit": "4px",
+            "container-padding": "40px",
+            "gutter": "24px",
+            "section-gap": "64px",
+            "stack-sm": "8px"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "data-mono": ["Space Grotesk"],
+            "label-caps": ["Inter"],
+            "body-main": ["Inter"],
+            "display-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "data-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+            "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 20px rgba(0, 122, 255, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-main selection:bg-primary/20">
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-slate-100 dark:border-slate-800 shadow-xl shadow-blue-500/5 flex flex-col h-screen py-8 gap-y-6 z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<img alt="Logo completa Argus" class="w-44 h-auto object-contain" src="logos/logo.png"/>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-600 dark:text-blue-400 border-r-2 border-blue-600 dark:border-blue-400 font-semibold bg-blue-50/30 dark:bg-blue-900/10 transition-all duration-200" href="dash.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm font-medium">Painel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="funcionario.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-manrope text-sm font-medium">Funcionarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="cadastro.html">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-manrope text-sm font-medium">Cadastro</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="eventos.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-manrope text-sm font-medium">Eventos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="livestatus.html">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="font-manrope text-sm font-medium">Live Status</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="testes.html">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span class="font-manrope text-sm font-medium">Testes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="configuracoes.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope text-sm font-medium">Configuracoes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="importar-dados.html">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+<span class="font-manrope text-sm font-medium">Importar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-manrope text-sm font-medium">Inicio</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-3">
+<img alt="Perfil do diretor medico" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" data-alt="retrato de um diretor medico profissional de jaleco branco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDURNBhG_vP003H950UNkKpEbrqP1oia1mLcPvyawKxioNber3gigwAbwoUmS0N9i4LnuwbYKhwOKmTEnFueAYHfWbo_iW7r_pZJhMr5JyseEyovQDWUopwjGYiwQmdA5TDPh3wpABbppKpG_Sfr51tCiixNVSixFx-ygsZmBgvFoFS9HmmG5CVWKAjX_b_nWyJQqQP-BUWWiqRkJ0mVff9YWE1kGQVtUVjFFyJaH1PUZw99xBJvdnZykJ-c-DSDbl-geVMtqsM9YU"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-on-surface truncate">Dr. Julian Vance</p>
+<p class="text-[10px] text-slate-500 truncate">Diretor Medico</p>
+</div>
+</div>
+<button class="w-full py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors">
+          Ver Perfil
+        </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen p-container-padding flex flex-col gap-gutter">
+<!-- Top App Bar (Integrated) -->
+<header class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Painel de Governanca de Higiene</h2>
+<p class="text-on-surface-variant text-body-main opacity-70">Acompanhamento clinico em tempo real</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 gap-3 shadow-sm w-80">
+<span class="material-symbols-outlined text-slate-400" data-icon="search">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 w-full placeholder:text-slate-400" placeholder="Buscar setores ou equipe..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Key KPIs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Global Compliance Rate -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="verified_user">verified_user</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Conformidade Geral</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-4xl text-primary">94.2%</span>
+<span class="text-xs font-bold text-emerald-500 flex items-center">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_upward">arrow_upward</span> 2.1%
+          </span>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-1 rounded-full">
+<div class="bg-primary h-full w-[94.2%] rounded-full shadow-[0_0_8px_rgba(0,88,188,0.4)]"></div>
+</div>
+</div>
+<!-- Total assepsia events (from DB) -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Assepsia (24h)</p>
+<div class="flex items-baseline gap-2">
+<span id="dash-kpi-assepsia-24h" class="font-display-lg text-4xl text-on-surface">0</span>
+</div>
+<p class="text-xs text-on-surface-variant/60 mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+<span id="dash-kpi-assepsia-sub">Eventos de assepsia nas ultimas 24 horas</span>
+        </p>
+</div>
+<!-- Active Monitored Staff -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20_px_rgba(0,122,255,0.04)]">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Equipe Monitorada Ativa</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-4xl text-on-surface">412</span>
+<span class="text-on-surface-variant/40 text-sm font-medium">/ 500</span>
+</div>
+<div class="flex -space-x-2 mt-4">
+<img class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-900" data-alt="professional female doctor portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEKfQ1Kv3kH1QV_DUsWqWGL8aH_9Bh9VBd_maQDCVEL7NvT4ycXkkbcELLXkRxVVulcZKqTTmWk9ZpE2Q8JvIXoFRD_4OhYPmCZhgMULaQv-9rojlya7PiMkjVF39bLP11IrrdASmMRswIo4-uIPUwO_lzYBnmZ__RpLktiyHgtuyl28CVv-UkdxpPOGXgMRoh4Q9WtSCDlb7Aa_iPyHe0bLUIOLM-uus_Sxl1BWfberYkYD8e7EJco6wkiU-Pb4j-u1gn-ngCx-Y"/>
+<img class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-900" data-alt="professional male doctor portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjSOwx-6griXDLXu7hAsSgHmfgqKSVi4Uxd0fAuwAMQPYTl5nPUIfQxLqMKCINtSVPFR0ukEXlEfYpUgCEb4qR9_QrNPfU2uQmjUGcQJ8lG7DB6vcAhzXszhCxhuo5Az572qY5yAnenHm3FrcaKLeYG-zTRYlaQUmynDwWN327nJIigfUbqnOLnrt1BzMJAhJsq_4VtLqOnlBYT9HT10iV9LjqYywRULmfQQfDrD-GzNod4haB8OMdCys7O4NNAxv7LftLvS9oghY"/>
+<img class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-900" data-alt="nurse in clinic portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0uZ6xOtlF8cfS9OZNXk0oWufPHx23jhHmmcgc7kIABHQ3Ftn5hA2U5_f6JQbB0UR8ht2SCHR6AtnNfRUwPgM84wifLwWKuN93oeS3YhiUrd-wqGwIC5706zY2h1xzXorKJxnFmMTuZA-C2Nld4ln-RF3LJCII4-e0yDo4sGtB4fbP7dL_MKi3Ki6T5conNDBLgIlQYYLvy6ohr3SSsVcxo3JI837Sk5ImX-uFxHr5Gi4sIxi2AI9ZeoiZVfI41k0Gzcbw6kch1mU"/>
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-slate-900 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[8px] font-bold">+409</div>
+</div>
+</div>
+<!-- Critical Alerts -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Alertas Criticos</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-4xl text-error">04</span>
+<span class="text-xs px-2 py-1 bg-error/10 text-error rounded-full font-bold">Requer Acao</span>
+</div>
+<p class="text-xs text-error/60 mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+          3 graves, 1 quebra de protocolo
+        </p>
+</div>
+</div>
+<!-- Assepsia: dados do banco -->
+<div class="mb-8 bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Eventos de assepsia</h3>
+<p class="text-on-surface-variant text-xs font-medium mt-1">Registros do Firestore (atualizacao automatica; ESP em modo WAKE GPIO4)</p>
+</div>
+<p class="text-sm text-on-surface-variant"><span class="font-bold text-on-surface" id="dash-asepsia-total-all">0</span> total no periodo carregado</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-100 dark:border-slate-800">
+<th class="py-3 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Data/Hora</th>
+<th class="py-3 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Profissional</th>
+<th class="py-3 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Setor</th>
+<th class="py-3 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Digital</th>
+<th class="py-3 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Origem</th>
+</tr>
+</thead>
+<tbody id="dash-asepsia-tbody" class="divide-y divide-slate-50 dark:divide-slate-800/50 text-sm">
+</tbody>
+</table>
+<p id="dash-asepsia-empty" class="text-sm text-on-surface-variant py-4 hidden">Nenhum evento de assepsia ainda. Encoste o dedo no sensor R503 (WAKE GPIO4).</p>
+</div>
+</div>
+<!-- Main Analytics Section (Bento Grid Style) -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Compliance Trend Chart -->
+<div class="col-span-12 lg:col-span-8 bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Tendencia de Conformidade</h3>
+<p class="text-on-surface-variant text-xs font-medium">Trajetoria de desempenho em 30 dias</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs font-bold text-on-surface">30D</button>
+<button class="px-4 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-on-surface-variant transition-colors">90D</button>
+<button class="px-4 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-on-surface-variant transition-colors">1Y</button>
+</div>
+</div>
+<!-- Sleek Line Graph SVG -->
+<div class="h-64 w-full relative">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 200">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0058bc" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#0058bc" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="0" y2="0"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="200" y2="200"></line>
+<!-- Area Fill -->
+<path d="M0,150 C50,140 100,160 150,130 C200,100 250,110 300,80 C350,50 400,90 450,70 C500,50 550,60 600,40 C650,20 700,50 750,30 C780,20 800,25 800,25 L800,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<!-- Main Data Line -->
+<path d="M0,150 C50,140 100,160 150,130 C200,100 250,110 300,80 C350,50 400,90 450,70 C500,50 550,60 600,40 C650,20 700,50 750,30 C780,20 800,25 800,25" fill="none" stroke="#0058bc" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Active Point -->
+<circle cx="600" cy="40" fill="#0058bc" r="5"></circle>
+<circle cx="600" cy="40" fill="none" r="10" stroke="#0058bc" stroke-opacity="0.2" stroke-width="2"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-6 px-2">
+<span class="font-data-mono text-label-caps text-slate-400">01 Out</span>
+<span class="font-data-mono text-label-caps text-slate-400">10 Out</span>
+<span class="font-data-mono text-label-caps text-slate-400">20 Out</span>
+<span class="font-data-mono text-label-caps text-slate-400">Ativo (Agora)</span>
+</div>
+</div>
+</div>
+<!-- Department Leaderboard -->
+<div class="col-span-12 lg:col-span-4 bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Principais Setores</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center font-data-mono text-primary text-sm font-bold">01</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Unidade de Cardiologia</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wider">34 Monitores</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-primary">99.8%</p>
+<div class="w-20 bg-slate-100 h-1 rounded-full mt-1">
+<div class="bg-primary h-full w-[99.8%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center font-data-mono text-slate-400 text-sm font-bold">02</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Terapia Intensiva (UTI)</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wider">52 Monitores</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">97.2%</p>
+<div class="w-20 bg-slate-100 h-1 rounded-full mt-1">
+<div class="bg-blue-400 h-full w-[97.2%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center font-data-mono text-slate-400 text-sm font-bold">03</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Pediatria</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wider">18 Monitores</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">96.5%</p>
+<div class="w-20 bg-slate-100 h-1 rounded-full mt-1">
+<div class="bg-blue-300 h-full w-[96.5%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center font-data-mono text-slate-400 text-sm font-bold">04</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Departamento de Emergencia</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wider">84 Monitores</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">94.0%</p>
+<div class="w-20 bg-slate-100 h-1 rounded-full mt-1">
+<div class="bg-slate-300 h-full w-[94.0%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center font-data-mono text-slate-400 text-sm font-bold">05</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Oncologia</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wider">25 Monitors</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">93.8%</p>
+<div class="w-20 bg-slate-100 h-1 rounded-full mt-1">
+<div class="bg-slate-300 h-full w-[93.8%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-400 hover:text-primary hover:border-primary transition-all uppercase tracking-widest">
+          Baixar Relatorio Completo
+        </button>
+</div>
+</div>
+<!-- Recent Alerts Section -->
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Incidentes de Protocolo</h3>
+<p class="text-on-surface-variant text-xs font-medium">Feed de monitoramento ao vivo</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs font-bold text-slate-600">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+          Filtrar por Gravidade
+        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="border-b border-slate-50 dark:border-slate-800">
+<th class="text-left py-4 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Gravidade</th>
+<th class="text-left py-4 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Funcionario</th>
+<th class="text-left py-4 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Local</th>
+<th class="text-left py-4 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Hora</th>
+<th class="text-left py-4 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Tipo de Protocolo</th>
+<th class="text-right py-4 px-4 font-label-caps text-[10px] text-slate-400 uppercase tracking-widest">Acao</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-4">
+<span class="flex items-center gap-1.5 text-error font-bold text-xs uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                  Critico
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="nurse headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ8wouxlxSSnJNYNO8iNt3VEpw5ZEFFvpM3Z1KqzYt00lUXp74CcJt6XtGuvodP0YQNVlUspXVAz_wj6HRgYmj9DtmFsDdvnQmNa9ipjW6KPT9YAv6hwEBVXy39ZjKl7SLxRsrPVik0aN0pvA5nyWfs4Pju1tmtqJZZCOBZ6z6HBeG_yvn95W6XG7RgTuOtUTY-3_NMDuu5_ewIWk6MtaHfSN021WFM90t6hXdP2zKmMK9GfHVaM0vu0jbWc5r-LD-50tjzK2Imeo"/>
+<span class="text-sm font-semibold">Sarah Jenkins</span>
+</div>
+</td>
+<td class="py-4 px-4 text-sm text-on-surface-variant">Sala Cirurgica 4</td>
+<td class="py-4 px-4 text-xs font-data-mono text-slate-500">14:24:02</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 uppercase">Lavagem Pre-Operatoria</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-xs font-bold">Investigar</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-4">
+<span class="flex items-center gap-1.5 text-tertiary font-bold text-xs uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Moderado
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="male clinician headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDizJkNMm3JCarSGq04Lxe5Rj5fmCEtpPGff0Wacz9ybqFUbpO73POZDO7A0JlNcrKZ7tZY8e7n-jttiUv3-HZz6dSnXW46chZkxTu7JGRksTJ7g4yrCLikRsFwUO3m37Hvp_vqOZUYZ5fDNOdraIoFZJOkIC4Uq0u1DKWb13OgrkcFrOEk7q27XIyI-SwYUHVgL5DPZAxCr5UY4X27FyhDeMdu5CoNChMYpHvYnwrwCaf62ZkL7CVpflaM8ihYNESC11YtaIt6MbQ"/>
+<span class="text-sm font-semibold">Mark Arlow</span>
+</div>
+</td>
+<td class="py-4 px-4 text-sm text-on-surface-variant">Isolation Ward 2</td>
+<td class="py-4 px-4 text-xs font-data-mono text-slate-500">14:18:55</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 uppercase">Glove Removal</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-xs font-bold">Revisar Clipe</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-4">
+<span class="flex items-center gap-1.5 text-slate-400 font-bold text-xs uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  Baixo
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="female nurse headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSnnUdAoC9IaaRvDHogQq_dU_zAQmF2i9pYQjvhcXtluA6GRzEkK1p3zDJPD24yJo4wOzjlVJUmfE6wWC0uTHu0E66H48AkiHqDGSdDZ3VRRBaxDlHQPjsqbLpfCAoUPKDwJ_QC0ygOqjjuSFB3HfRwNLDuXWlCUiZPoEYWtOe_3UHcADpbI22PmMZrv9dzuqbuCp6cQ4QauqPOh6U3HIAzKxA6979Wu87Lp5ODfKXQL-lCY5HKf0oPLqXy15IhGavpWDcXg8b2VA"/>
+<span class="text-sm font-semibold">Elena Rossi</span>
+</div>
+</td>
+<td class="py-4 px-4 text-sm text-on-surface-variant">General Clinic B</td>
+<td class="py-4 px-4 text-xs font-data-mono text-slate-500">14:15:20</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600 uppercase">Post-Contact Wash</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-xs font-bold">Descartar</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Floating Feedback -->
+<div class="fixed bottom-10 right-10 z-50">
+<button class="bg-primary text-white p-4 rounded-full shadow-2xl shadow-primary/40 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="text-sm font-bold pr-2">Suporte Clinico</span>
+</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=20260618-009"></script>
+<script src="app.js?v=20260618-010"></script>
+</body></html>

@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "argus": {
+      "employeesByFinger": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "devices": {
+      "$deviceId": {
+        "commands": {
+          "latest": {
+            ".read": true,
+            ".write": "newData.hasChildren(['token','command']) && newData.child('token').val() === 'SEU_RTD_COMMAND_TOKEN_AQUI'"
+          }
+        },
+        "status": {
+          "lastAck": {
+            ".read": true,
+            ".write": true
+          },
+          "lastFinger": {
+            ".read": true,
+            ".write": true
+          },
+          "enrollProgress": {
+            ".read": true,
+            ".write": true
+          }
+        }
+      }
+    }
+  }
+}

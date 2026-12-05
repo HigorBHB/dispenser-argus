@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Funcionarios cadastrados no Argus
+    match /employees/{docId} {
+      allow read, write: if true;
+    }
+
+    // Slots de digital (fingerid1..N)
+    match /fingerprintSlots/{docId} {
+      allow read, write: if true;
+    }
+
+    // Eventos de assepsia (leitura digital / registro manual)
+    match /asepsiaEvents/{docId} {
+      allow read, write: if true;
+    }
+
+    // Demais colecoes: negado por padrao. Remova ou ajuste se usar outras pastas.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

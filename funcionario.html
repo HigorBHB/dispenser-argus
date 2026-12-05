@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#414755",
+            "on-secondary-container": "#00616d",
+            "primary": "#0058bc",
+            "on-error-container": "#93000a",
+            "primary-container": "#0070eb",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "primary-fixed-dim": "#adc6ff",
+            "tertiary-fixed-dim": "#ffb595",
+            "on-secondary-fixed": "#001f24",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed": "#ffdbcc",
+            "inverse-surface": "#2d3133",
+            "on-error": "#ffffff",
+            "surface-tint": "#005bc1",
+            "error": "#ba1a1a",
+            "outline-variant": "#c1c6d7",
+            "outline": "#717786",
+            "background": "#f7f9fb",
+            "surface-container-high": "#e6e8ea",
+            "secondary-container": "#00e3fd",
+            "on-primary-container": "#fefcff",
+            "inverse-primary": "#adc6ff",
+            "on-primary-fixed-variant": "#004493",
+            "secondary": "#006875",
+            "tertiary": "#9e3d00",
+            "surface-dim": "#d8dadc",
+            "on-primary-fixed": "#001a41",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c64f00",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#351000",
+            "surface-container-low": "#f2f4f6",
+            "surface": "#f7f9fb",
+            "primary-fixed": "#d8e2ff",
+            "secondary-fixed-dim": "#00daf3",
+            "on-secondary-fixed-variant": "#004f58",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "on-surface": "#191c1e",
+            "on-tertiary-fixed-variant": "#7c2e00",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e0e3e5",
+            "surface-container-highest": "#e0e3e5",
+            "secondary-fixed": "#9cf0ff",
+            "on-background": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-md": "16px",
+            "unit": "4px",
+            "container-padding": "40px",
+            "gutter": "24px",
+            "section-gap": "64px",
+            "stack-sm": "8px"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "data-mono": ["Space Grotesk"],
+            "label-caps": ["Inter"],
+            "body-main": ["Inter"],
+            "display-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "data-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+            "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-main selection:bg-primary/10">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 glass-effect shadow-xl shadow-blue-500/5 flex flex-col py-8 gap-y-6 z-50">
+<div class="px-6 flex items-center gap-3">
+<img alt="Icone Argus" class="w-11 h-11 object-contain" src="logos/icon.png"/>
+<img alt="Texto da marca Argus" class="w-32 h-auto object-contain" src="logos/logotext.png"/>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="dash.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Painel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-600 dark:text-blue-400 border-r-2 border-blue-600 font-semibold bg-blue-50/30 font-manrope text-sm font-medium" href="funcionario.html">
+<span class="material-symbols-outlined">group</span>
+<span>Funcionarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="cadastro.html">
+<span class="material-symbols-outlined">person_add</span>
+<span>Cadastro</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="eventos.html">
+<span class="material-symbols-outlined">event_note</span>
+<span>Eventos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="livestatus.html">
+<span class="material-symbols-outlined">sensors</span>
+<span>Live Status</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="testes.html">
+<span class="material-symbols-outlined">science</span>
+<span>Testes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="configuracoes.html">
+<span class="material-symbols-outlined">settings</span>
+<span>Configuracoes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="importar-dados.html">
+<span class="material-symbols-outlined">upload</span>
+<span>Importar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-all duration-200 font-manrope text-sm font-medium" href="index.html">
+<span class="material-symbols-outlined">home</span>
+<span>Inicio</span>
+</a>
+</nav>
+<div class="px-6 pt-6 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover grayscale" data-alt="Professional portrait of a male hospital administrator in a clean modern office, soft clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_bqNcjcQTlcSl8Ld8rwutJk0CMmas5CZ-NWjgzBf8l6HXNi88OP-Gp9rJPr0vkE6-Phe1jMYI_RpiObRn7m48tOO-x81XbuyNSQ83KTnUCRCjCyvDaNj0zzdzjTRLNDXred9VxBUjbeFLmatm8uVvzYffjuQt8PGKFYXfsG14TPbDWaCIFcqmXP-6-A7VyXxBlU3tW0qJViQmXsGzCj0JfSehJyT4Z56MGuxWo5oY-Y-zgOjouvDpHamhS-t2bDu2-8REj0C_oZM"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Diretor Medico</p>
+<p class="text-[10px] text-on-surface-variant">Sessao Ativa</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- Top Bar -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/50 h-16 flex justify-between items-center px-10 shadow-[0_4px_20px_rgba(0,122,255,0.04)]">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400" placeholder="Buscar profissionais, setores ou IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-blue-50/50 transition-colors text-slate-500 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-white"></span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 mx-2"></div>
+<div class="text-right">
+<p class="text-xs font-bold text-primary font-headline-md">Central Clinica</p>
+<p class="text-[10px] text-on-surface-variant font-label-caps">Centro Medico Saint Jude</p>
+</div>
+</div>
+</header>
+<!-- Page Content Container -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Profile Detail View -->
+<section class="w-full overflow-y-auto custom-scrollbar p-10 bg-slate-50/30">
+<div class="max-w-5xl mx-auto space-y-8">
+<div class="bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-headline-md font-bold text-on-surface">Funcionarios Cadastrados</h3>
+<span class="text-xs font-label-caps text-on-surface-variant" id="employees-count-label">Carregando...</span>
+</div>
+<div class="space-y-3" id="employees-list"></div>
+</div>
+<!-- Profile Header Card -->
+<div class="bg-white rounded-2xl border border-slate-200/60 p-8 shadow-[0_4px_20px_rgba(0,122,255,0.04)] flex items-end gap-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8">
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg border border-primary/20 text-primary font-label-caps text-[10px] hover:bg-primary/5 transition-all">GERAR RELATORIO</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-white font-label-caps text-[10px] hover:opacity-90 transition-all">EDITAR PERFIL</button>
+</div>
+</div>
+<div class="relative">
+<div class="w-32 h-32 rounded-2xl border-4 border-white shadow-xl overflow-hidden ring-1 ring-slate-100">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of Dr. Ana Silva, clinical professional, intelligent expression, hospital setting background blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmc9ONXojIdmS_kKY5fJr0pdubmWtO8CfqcxQFB8lvyWBc-r441hpX85rqv8Td1vrJcI2m_Rhk7vSy9PQ5w9BAxT8-B9cPW_kuwj6Qg3NwUeDFJ5KA-1BjcxZedhMezZcWGiop5HFEQLYEpxagolcjHRSecOHRQ4I2cEDgExTbEmQ1KXhXPuk0zWEPjHPfbQAHp_mteUZ-aheADTc4eaH7TEC4VevV0w_NkLt7HN1FsHWonBMj9-WD0F9jV39KslI92c7Pc7BiscU"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-secondary-fixed-dim text-on-secondary-fixed w-8 h-8 rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-3xl font-display-lg text-on-surface tracking-tight">Dr. Ana Silva</h1>
+<span class="bg-primary-fixed-dim/20 text-primary text-[10px] font-data-mono px-3 py-1 rounded-full border border-primary/10">ID: ARG-8842-AS</span>
+</div>
+<p class="text-on-surface-variant font-body-main mb-4 max-w-lg">
+                Chefe dos servicos cirurgicos com 14 anos de experiencia clinica. Especialista em procedimentos cardiacos minimamente invasivos e gestao de protocolos de higiene.
+              </p>
+<div class="flex gap-6">
+<div>
+<p class="text-[10px] text-on-surface-variant font-label-caps mb-1">SETOR</p>
+<p class="text-sm font-bold">Cardiologia e Cirurgia</p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-label-caps mb-1">LOCAL</p>
+<p class="text-sm font-bold">West Wing, Block C</p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-label-caps mb-1">ULTIMA SINCRONIZACAO</p>
+<p class="text-sm font-bold">ha 14 min</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric Card -->
+<div class="bg-white rounded-xl border border-slate-200/60 p-6 flex flex-col justify-between shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="text-[10px] font-data-mono text-secondary-fixed-dim font-bold bg-secondary-fixed-dim/10 px-2 py-0.5 rounded">+2.4%</span>
+</div>
+<div>
+<p class="text-3xl font-display-lg text-on-surface">98.2%</p>
+<p class="text-xs text-on-surface-variant font-label-caps tracking-wider">Taxa de Conformidade</p>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-50">
+<div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98.2%]"></div>
+</div>
+</div>
+</div>
+<!-- Metric Card -->
+<div class="bg-white rounded-xl border border-slate-200/60 p-6 flex flex-col justify-between shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/5 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">crisis_alert</span>
+</div>
+<span class="text-[10px] font-data-mono text-on-surface-variant font-bold bg-slate-100 px-2 py-0.5 rounded">SEMANAL</span>
+</div>
+<div>
+<p class="text-3xl font-display-lg text-on-surface">1,402</p>
+<p class="text-xs text-on-surface-variant font-label-caps tracking-wider">Total de Oportunidades</p>
+</div>
+<div class="mt-4 flex gap-1">
+<div class="h-4 w-1 bg-slate-200 rounded-full"></div>
+<div class="h-6 w-1 bg-slate-200 rounded-full"></div>
+<div class="h-3 w-1 bg-slate-200 rounded-full"></div>
+<div class="h-8 w-1 bg-primary rounded-full"></div>
+<div class="h-5 w-1 bg-slate-200 rounded-full"></div>
+<div class="h-7 w-1 bg-slate-200 rounded-full"></div>
+<div class="h-4 w-1 bg-slate-200 rounded-full"></div>
+</div>
+</div>
+<!-- Metric Card -->
+<div class="bg-white rounded-xl border border-slate-200/60 p-6 flex flex-col justify-between shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-secondary/5 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">clean_hands</span>
+</div>
+<span class="text-[10px] font-data-mono text-secondary font-bold bg-secondary/10 px-2 py-0.5 rounded">PERFEITO</span>
+</div>
+<div>
+<p class="text-3xl font-display-lg text-on-surface">1,377</p>
+<p class="text-xs text-on-surface-variant font-label-caps tracking-wider">Desinfeccoes Bem-Sucedidas</p>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-50 flex items-center gap-2">
+<span class="material-symbols-outlined text-[10px] text-secondary">verified_user</span>
+<p class="text-[10px] text-secondary font-bold">Padroes de Seguranca Superados</p>
+</div>
+</div>
+</div>
+<!-- Sophisticated Performance Chart -->
+<div class="bg-white rounded-2xl border border-slate-200/60 p-8 shadow-sm">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="text-lg font-headline-md font-bold text-on-surface">Frequencia Diaria de Conformidade</h3>
+<p class="text-xs text-on-surface-variant">Monitoramento intradiario em todos os pontos clinicos</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">CONFORMIDADE</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-slate-200"></span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">MEDIA</span>
+</div>
+</div>
+</div>
+<!-- Simulated Chart Area -->
+<div class="relative h-64 w-full flex items-end justify-between gap-2 px-4">
+<!-- Y-Axis (Faded) -->
+<div class="absolute left-0 h-full flex flex-col justify-between text-[10px] font-data-mono text-slate-300 pointer-events-none">
+<span>100</span>
+<span>80</span>
+<span>60</span>
+<span>40</span>
+<span>20</span>
+<span>0</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-1 px-8 pointer-events-none opacity-50">
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+</div>
+<!-- Bar Units -->
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm group-hover:bg-slate-100 transition-colors"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[65%] rounded-t-sm group-hover:bg-primary/30 transition-colors"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[72%] rounded-t-sm group-hover:h-[75%] transition-all duration-500"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">08:00</p>
+</div>
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[70%] rounded-t-sm"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[85%] rounded-t-sm"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">10:00</p>
+</div>
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[80%] rounded-t-sm"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[92%] rounded-t-sm"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">12:00</p>
+</div>
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[75%] rounded-t-sm"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[40%] rounded-t-sm"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">14:00</p>
+</div>
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[80%] rounded-t-sm"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[98%] rounded-t-sm"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">16:00</p>
+</div>
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[80%] rounded-t-sm"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[94%] rounded-t-sm"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">18:00</p>
+</div>
+<div class="relative flex-1 group">
+<div class="bg-slate-50 h-full w-full absolute bottom-0 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full absolute bottom-0 h-[70%] rounded-t-sm"></div>
+<div class="bg-primary w-1/2 absolute bottom-0 left-1/4 h-[88%] rounded-t-sm"></div>
+<p class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-data-mono text-on-surface-variant">20:00</p>
+</div>
+</div>
+<div class="mt-12 flex justify-between items-center p-4 bg-slate-50 rounded-xl border border-slate-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-xs text-on-surface">O desempenho atingiu pico durante a passagem de plantao cirurgica das 16:00.</p>
+</div>
+<a class="text-[10px] font-bold text-primary hover:underline" href="#">VER LOGS BRUTOS</a>
+</div>
+</div>
+<!-- Bottom Action Area -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+<div class="bg-white rounded-2xl border border-slate-200/60 p-6 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">history</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Historico de Atividades</h4>
+<p class="text-xs text-on-surface-variant">Revise todas as sessoes anteriores de conformidade</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<div class="bg-white rounded-2xl border border-slate-200/60 p-6 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">military_tech</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Certificacoes Clinicas</h4>
+<p class="text-xs text-on-surface-variant">Atual: Protocolo de Higiene Nivel Platinum</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Contextual for Employee Page -->
+<button class="fixed bottom-10 right-10 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group z-50">
+<span class="material-symbols-outlined text-3xl">person_add</span>
+<div class="absolute right-16 bg-on-surface text-white px-4 py-2 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+      Adicionar Profissional
+    </div>
+</button>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=20260618-009"></script>
+<script src="app.js?v=20260618-010"></script>
+</body></html>

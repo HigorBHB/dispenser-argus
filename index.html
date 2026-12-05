@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argus — Inicio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <main class="max-w-2xl mx-auto px-6 py-16">
+    <div class="text-center mb-10">
+      <img src="logos/icon.png" alt="" class="w-16 h-16 mx-auto mb-4 object-contain" width="64" height="64" />
+      <h1 class="text-3xl font-bold tracking-tight">Argus</h1>
+      <p class="text-slate-600 mt-2">Painel hospitalar, cadastro biometrico e testes online (Firebase).</p>
+    </div>
+    <nav class="grid sm:grid-cols-2 gap-3">
+      <a href="dash.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Painel</span>
+        <p class="text-xs text-slate-500 mt-1">KPIs e eventos de assepsia</p>
+      </a>
+      <a href="funcionario.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Funcionarios</span>
+        <p class="text-xs text-slate-500 mt-1">Lista no Firestore</p>
+      </a>
+      <a href="cadastro.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Cadastro</span>
+        <p class="text-xs text-slate-500 mt-1">Digital no modulo + registo no banco</p>
+      </a>
+      <a href="eventos.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Eventos</span>
+        <p class="text-xs text-slate-500 mt-1">Historico de leituras</p>
+      </a>
+      <a href="livestatus.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">LiveStatus</span>
+        <p class="text-xs text-slate-500 mt-1">Digital via Firebase + Firestore</p>
+      </a>
+      <a href="testes.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Testes</span>
+        <p class="text-xs text-slate-500 mt-1">Diagnostico ESP / RTDB</p>
+      </a>
+      <a href="configuracoes.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Configuracoes</span>
+        <p class="text-xs text-slate-500 mt-1">Modo de ping e preferencias</p>
+      </a>
+      <a href="importar-dados.html" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow transition-all">
+        <span class="text-sm font-semibold text-blue-600">Importar dados</span>
+        <p class="text-xs text-slate-500 mt-1">localStorage para Firestore</p>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

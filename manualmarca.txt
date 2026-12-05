@@ -1,0 +1,162 @@
+---
+name: Clinical Precision
+colors:
+  surface: '#f7f9fb'
+  surface-dim: '#d8dadc'
+  surface-bright: '#f7f9fb'
+  surface-container-lowest: '#ffffff'
+  surface-container-low: '#f2f4f6'
+  surface-container: '#eceef0'
+  surface-container-high: '#e6e8ea'
+  surface-container-highest: '#e0e3e5'
+  on-surface: '#191c1e'
+  on-surface-variant: '#414755'
+  inverse-surface: '#2d3133'
+  inverse-on-surface: '#eff1f3'
+  outline: '#717786'
+  outline-variant: '#c1c6d7'
+  surface-tint: '#005bc1'
+  primary: '#0058bc'
+  on-primary: '#ffffff'
+  primary-container: '#0070eb'
+  on-primary-container: '#fefcff'
+  inverse-primary: '#adc6ff'
+  secondary: '#006875'
+  on-secondary: '#ffffff'
+  secondary-container: '#00e3fd'
+  on-secondary-container: '#00616d'
+  tertiary: '#9e3d00'
+  on-tertiary: '#ffffff'
+  tertiary-container: '#c64f00'
+  on-tertiary-container: '#fffbff'
+  error: '#ba1a1a'
+  on-error: '#ffffff'
+  error-container: '#ffdad6'
+  on-error-container: '#93000a'
+  primary-fixed: '#d8e2ff'
+  primary-fixed-dim: '#adc6ff'
+  on-primary-fixed: '#001a41'
+  on-primary-fixed-variant: '#004493'
+  secondary-fixed: '#9cf0ff'
+  secondary-fixed-dim: '#00daf3'
+  on-secondary-fixed: '#001f24'
+  on-secondary-fixed-variant: '#004f58'
+  tertiary-fixed: '#ffdbcc'
+  tertiary-fixed-dim: '#ffb595'
+  on-tertiary-fixed: '#351000'
+  on-tertiary-fixed-variant: '#7c2e00'
+  background: '#f7f9fb'
+  on-background: '#191c1e'
+  surface-variant: '#e0e3e5'
+typography:
+  display-lg:
+    fontFamily: manrope
+    fontSize: 48px
+    fontWeight: '700'
+    lineHeight: '1.1'
+    letterSpacing: -0.02em
+  headline-md:
+    fontFamily: manrope
+    fontSize: 24px
+    fontWeight: '600'
+    lineHeight: '1.3'
+    letterSpacing: -0.01em
+  body-main:
+    fontFamily: inter
+    fontSize: 16px
+    fontWeight: '400'
+    lineHeight: '1.6'
+    letterSpacing: '0'
+  data-mono:
+    fontFamily: spaceGrotesk
+    fontSize: 14px
+    fontWeight: '500'
+    lineHeight: '1.0'
+    letterSpacing: 0.05em
+  label-caps:
+    fontFamily: inter
+    fontSize: 12px
+    fontWeight: '600'
+    lineHeight: '1.0'
+    letterSpacing: 0.1em
+rounded:
+  sm: 0.25rem
+  DEFAULT: 0.5rem
+  md: 0.75rem
+  lg: 1rem
+  xl: 1.5rem
+  full: 9999px
+spacing:
+  unit: 4px
+  container-padding: 40px
+  gutter: 24px
+  section-gap: 64px
+  stack-sm: 8px
+  stack-md: 16px
+---
+
+## Brand & Style
+
+The visual identity of this design system centers on "Advanced Reliability." It is designed for high-stakes healthcare environments where clarity is a clinical requirement and a premium aesthetic builds trust. The target audience includes medical professionals and high-end health-conscious users who value precision and "expensive" minimalism.
+
+The design style is a sophisticated blend of **Minimalism** and **Glassmorphism**. By using heavy whitespace and a strictly controlled palette, the system feels sterile and clean. Translucent glass layers are used sparingly to signify depth and modern technical capability without distracting from critical data. The overall emotional response should be one of calm, absolute clarity, and technological superiority.
+
+## Colors
+
+The palette is anchored in a spectrum of "Medical Whites" and "Oxygenated Grays." 
+
+- **Primary (Tech Blue):** A deep, professional blue used for primary actions and critical status indicators.
+- **Secondary (Cyan):** A vibrant, technical cyan used for data visualizations, active states, and to represent "living" technology.
+- **Neutrals:** A range of cool-toned grays that provide structure without introducing visual noise.
+
+The "expensive" feel is achieved through very low-contrast backgrounds (whites on off-whites) contrasted against high-precision accent colors. Functional colors (Success, Warning, Error) should be desaturated to maintain the clinical aesthetic, using thin strokes rather than heavy fills.
+
+## Typography
+
+Typography in this design system emphasizes readability and technical rigor. 
+
+**Manrope** is used for headlines to provide a modern, slightly geometric warmth that feels high-end. **Inter** serves as the workhorse for all body copy and UI controls, ensuring maximum legibility across different screen densities. **Space Grotesk** is introduced specifically for data points, vitals, and numerical readouts, giving the data a "scientific instrument" feel.
+
+Strict hierarchy is maintained through generous vertical rhythm. Labels should often use uppercase with increased tracking to differentiate them from interactive body text.
+
+## Layout & Spacing
+
+This design system utilizes a **Fixed Grid** model for desktop (12 columns) and a **Fluid Grid** for mobile devices. 
+
+The layout philosophy is defined by "The Luxury of Space." Rather than cramming data into a single view, information is partitioned into clean, logical modules with significant breathing room. 
+
+- **Margins:** Large 40px external margins to frame the content.
+- **Rhythm:** An 8px linear scale for all internal padding and component heights.
+- **Alignment:** Strict adherence to a baseline grid to ensure data visualizations feel precise and intentional.
+
+## Elevation & Depth
+
+Depth is communicated through **Glassmorphism** and **Ambient Shadows** rather than traditional heavy stacking.
+
+1.  **The Base Layer:** Solid Medical White (#FFFFFF).
+2.  **The Glass Layer:** Used for navigation bars and floating side panels. Features a `backdrop-filter: blur(20px)` and a thin, 1px semi-transparent white border to catch "light."
+3.  **The Shadow Profile:** Shadows are extremely diffused, using the Primary Tech Blue color at very low opacity (e.g., `rgba(0, 122, 255, 0.04)`) to create a "glow" rather than a dark shadow.
+
+Avoid using shadows on buttons; use elevation only for large structural containers like cards and modals.
+
+## Shapes
+
+The shape language is "Rounded-Technical." Most UI elements use a 0.5rem (8px) corner radius, which strikes a balance between the friendliness of organic shapes and the precision of a grid. 
+
+- **Primary Cards:** 1rem (16px) radius for a softer, premium container feel.
+- **Interactive Small Elements:** (Inputs, Chips) 0.5rem (8px) radius.
+- **Data Points:** Sharp or circular (pill-shaped) to indicate specific data markers.
+
+Consistent corner smoothing (squircle) should be applied to all high-level containers to enhance the "high-end tech" hardware-inspired aesthetic.
+
+## Components
+
+**Buttons:** Use solid fills for primary actions with a subtle inner-glow. Secondary buttons should be "ghost" style with a 1px Tech Blue border.
+
+**Cards:** Cards are the primary vessel for patient data. They should feature a white background, 1px border (#E2E8F0), and the "Ambient Shadow" defined in the Elevation section. No heavy headers—use thin dividers.
+
+**Data Visualizations:** Charts must be ultra-thin (1.5pt to 2pt stroke width). Use the Secondary Cyan for the main data line and subtle gray fills for areas. Grid lines should be nearly invisible (#F1F5F9).
+
+**Inputs:** Fields should be "Flat-Underline" or "Soft-Filled" (light gray background) to avoid the cluttered look of four-sided boxes. Focus states utilize a 2px Cyan bottom border.
+
+**Vitals Chips:** Small, pill-shaped indicators for heart rate, blood pressure, etc. They should use the `data-mono` typeface and include a small icon representing the metric.

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argus | LiveStatus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <div class="flex flex-col gap-4 mb-8">
+      <div class="flex flex-wrap gap-2 text-sm justify-center md:justify-start">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Inicio</a>
+        <a href="dash.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Painel</a>
+        <a href="funcionario.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Funcionarios</a>
+        <a href="cadastro.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Cadastro</a>
+        <a href="eventos.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Eventos</a>
+        <a href="testes.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Testes</a>
+        <a href="configuracoes.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Configuracoes</a>
+        <a href="importar-dados.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">Importar</a>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <h1 class="text-3xl font-bold">LiveStatus</h1>
+        <span class="text-xs text-slate-500 hidden sm:inline">WAKE GPIO4 + Firestore em tempo real</span>
+      </div>
+    </div>
+
+    <section class="mb-6 bg-white border border-slate-200 rounded-2xl p-4">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Leitor biometrico via Firebase</p>
+      <div class="flex flex-wrap gap-3">
+        <button id="btnChecarDigitalLive" type="button" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition-colors">
+          Leitura manual
+        </button>
+        <button id="btnAtualizarIdsLive" type="button" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition-colors">
+          Atualizar IDs cadastrados
+        </button>
+        <button id="btnApagarEventosLive" type="button" class="px-5 py-3 rounded-xl border border-amber-300 text-amber-800 font-semibold hover:bg-amber-50 transition-colors">
+          Apagar todos os eventos
+        </button>
+        <button id="btnApagarUsuariosIdsLive" type="button" class="px-5 py-3 rounded-xl border border-rose-300 text-rose-700 font-semibold hover:bg-rose-50 transition-colors">
+          Apagar usuarios + IDs (BD + R503)
+        </button>
+      </div>
+      <p id="liveStatusLinha" class="mt-3 text-sm text-slate-700">Modo passivo: ESP aguarda WAKE (GPIO4) e registra evento no Firestore ao reconhecer a digital.</p>
+    </section>
+
+    <section class="mb-6 bg-white border border-slate-200 rounded-2xl p-4">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">IDs de digital cadastrados no BD</p>
+      <div id="liveIdsWrap" class="flex flex-wrap gap-2 text-xs text-slate-700">
+        <span class="px-2 py-1 rounded bg-slate-100">Carregando...</span>
+      </div>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl p-4">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Eventos reconhecidos</p>
+      <pre id="liveEventLog" class="text-xs bg-slate-900 text-slate-100 rounded-xl p-3 min-h-[12rem] whitespace-pre-wrap"></pre>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js?v=20260618-009"></script>
+  <script src="app.js?v=20260618-012"></script>
+  <script>
+    (() => {
+      const idsWrap = document.getElementById("liveIdsWrap");
+      const logEl = document.getElementById("liveEventLog");
+      const statusEl = document.getElementById("liveStatusLinha");
+
+      function getRtd() {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.getRtdConnection !== "function") {
+          throw new Error("ArgusData indisponivel. Recarregue a pagina.");
+        }
+        return AD.getRtdConnection();
+      }
+
+      function setStatus(text, tone) {
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        statusEl.className = "mt-3 text-sm " + ({
+          ok: "text-emerald-700",
+          warn: "text-amber-700",
+          error: "text-rose-700",
+          neutral: "text-slate-700",
+        }[tone] || "text-slate-700");
+      }
+
+      function log(line) {
+        if (!logEl) return;
+        const t = new Date().toLocaleTimeString("pt-BR");
+        logEl.textContent += `[${t}] ${line}\n`;
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      async function refreshRegisteredIds() {
+        if (!window.ArgusData || typeof window.ArgusData.readRegisteredFingerprintIds !== "function") return;
+        const ids = await window.ArgusData.readRegisteredFingerprintIds();
+        if (!idsWrap) return;
+        if (!ids.length) {
+          idsWrap.innerHTML = '<span class="px-2 py-1 rounded bg-slate-100">Nenhum ID cadastrado.</span>';
+          return;
+        }
+        idsWrap.innerHTML = ids.map((id) => `<span class="px-2 py-1 rounded bg-sky-50 border border-sky-200">${id}</span>`).join("");
+      }
+
+      async function sendFirebaseCommand(commandName) {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.sendFirebaseCommand !== "function") {
+          throw new Error("ArgusData.sendFirebaseCommand indisponivel.");
+        }
+        const { token } = getRtd();
+        if (!token) {
+          throw new Error("ARGUS_RTD_COMMAND_TOKEN ausente em firebase-config.js.");
+        }
+        return AD.sendFirebaseCommand(commandName);
+      }
+
+      async function waitAck(dbUrl, deviceId, commandId, commandName, timeoutMs) {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.waitFirebaseAck !== "function") return null;
+        return AD.waitFirebaseAck({
+          dbUrl,
+          deviceId,
+          commandId,
+          commandName,
+          timeoutMs: timeoutMs || 10000,
+        });
+      }
+
+      async function handleMonitorMatch(data) {
+        const fp = (data.fingerprintId || "").trim().toLowerCase();
+        log(`WAKE: digital ${fp} (conf=${data.confidence || "-"}) — evento no Firestore.`);
+        setStatus(`Digital ${fp} via WAKE. Evento registrado automaticamente.`, "ok");
+      }
+
+      function startMonitor() {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.startLiveFingerprintMonitor !== "function") {
+          setStatus("ESP registra eventos sozinho. Abra esta pagina apenas para acompanhar o log.", "neutral");
+          return null;
+        }
+        try {
+          getRtd();
+        } catch (error) {
+          setStatus("Token RTDB ausente — eventos continuam sendo gravados pelo ESP se o firmware estiver atualizado.", "warn");
+          return null;
+        }
+        setStatus("ESP em modo WAKE (GPIO4) — eventos vao ao Firestore. Esta pagina so exibe o log.", "ok");
+        log("Acompanhamento de lastFinger (leitura passiva por WAKE no ESP).");
+        return AD.startLiveFingerprintMonitor({
+          onMatch: handleMonitorMatch,
+          onError(error) {
+            const msg = error && error.message ? error.message : String(error);
+            log(`Monitor: erro ao ler lastFinger (${msg}).`);
+          },
+        });
+      }
+
+      async function checarDigital() {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.runRemoteFpFinger !== "function" || typeof AD.summarizeFingerprintReadForUi !== "function") {
+          setStatus("ArgusData indisponivel ou app.js desatualizado. Recarregue a pagina.", "error");
+          return;
+        }
+        setStatus("Enviando R503_FINGER… (leitura manual; passivo normal e por WAKE no GPIO4).", "neutral");
+        try {
+          const run = await AD.runRemoteFpFinger();
+          if (!run.ok) {
+            setStatus(`Falha ao enviar comando: ${run.error}`, "error");
+            return;
+          }
+          log(`Comando enviado: R503_FINGER id=${run.sent.commandId}`);
+          if (!run.ack) {
+            setStatus("Sem ACK em tempo util (timeout). ESP ou modulo sem resposta.", "error");
+            log("Timeout aguardando lastAck para R503_FINGER.");
+            return;
+          }
+          log(`ACK: ${JSON.stringify(run.ack)}`);
+          const summary = await AD.summarizeFingerprintReadForUi(run.ack);
+          summary.lines.forEach((line) => log(line));
+          const hw = summary.hardware;
+          const fp = (hw.fingerprintId || "").trim().toLowerCase();
+          if (hw.type === "match" && fp) {
+            setStatus(
+              summary.inDatabase
+                ? `Digital ${fp} reconhecida. Evento ja registrado pelo ESP no Firestore.`
+                : summary.displayText,
+              summary.inDatabase ? "ok" : "warn"
+            );
+            await refreshRegisteredIds();
+            return;
+          }
+          setStatus(hw.text || "Sem detalhe.", hw.tone === "ok" ? "neutral" : hw.tone || "error");
+        } catch (error) {
+          setStatus(`Falha: ${error && error.message ? error.message : error}`, "error");
+        }
+      }
+
+      async function apagarTodosEventos() {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.clearAllAsepsiaEvents !== "function") {
+          setStatus("app.js desatualizado. Recarregue a pagina (Ctrl+F5).", "error");
+          return;
+        }
+        if (
+          !window.confirm(
+            "Apagar todos os eventos de assepsia no Firestore?\n\nFuncionarios e digitais no R503 nao serao alterados."
+          )
+        ) {
+          return;
+        }
+        setStatus("Apagando eventos…", "neutral");
+        log("Iniciando limpeza de eventos (Firestore)…");
+        try {
+          const result = await AD.clearAllAsepsiaEvents();
+          log(result.message);
+          if (result.ok) {
+            setStatus(result.message, "ok");
+            if (logEl) logEl.textContent = "Eventos apagados. ESP continua em modo WAKE aguardando dedo.\n";
+          } else {
+            setStatus(result.message, "error");
+          }
+        } catch (error) {
+          setStatus(`Falha: ${error && error.message ? error.message : error}`, "error");
+          log(`Erro: ${error && error.message ? error.message : error}`);
+        }
+      }
+
+      async function apagarUsuariosEIds() {
+        const AD = window.ArgusData;
+        if (!AD || typeof AD.clearUsersAndModuleFingerprints !== "function") {
+          setStatus("app.js desatualizado. Recarregue a pagina (Ctrl+F5).", "error");
+          return;
+        }
+        const { token } = getRtd();
+        if (!token) {
+          setStatus("ARGUS_RTD_COMMAND_TOKEN ausente em firebase-config.js.", "error");
+          return;
+        }
+        if (
+          !window.confirm(
+            "Apagar todos os usuarios no Firestore E todas as digitais no modulo R503?\n\nEsta acao nao pode ser desfeita."
+          )
+        ) {
+          return;
+        }
+        setStatus("Apagando usuarios (Firestore) e digitais (R503)…", "neutral");
+        log("Iniciando limpeza: Firestore + R503_CLEAR_ALL…");
+        try {
+          const result = await AD.clearUsersAndModuleFingerprints();
+          log(result.message);
+          if (result.module && result.module.ok) {
+            log("Modulo R503: banco de digitais apagado.");
+          } else if (result.module) {
+            log(`Modulo R503: ${result.module.message}`);
+          }
+          if (result.users && result.users.ok) {
+            log(`Firestore: ${result.users.remote.employeesDeleted} usuario(s) removido(s).`);
+          } else if (result.users && result.users.remote.error) {
+            log(`Firestore: ${result.users.remote.error}`);
+          }
+          if (result.ok) {
+            setStatus("Usuarios e digitais apagados com sucesso.", "ok");
+          } else if (result.partial) {
+            setStatus(`Limpeza parcial: ${result.message}`, "warn");
+          } else {
+            setStatus(`Falha na limpeza: ${result.message}`, "error");
+          }
+          await refreshRegisteredIds();
+        } catch (error) {
+          setStatus(`Falha: ${error && error.message ? error.message : error}`, "error");
+          log(`Erro: ${error && error.message ? error.message : error}`);
+        }
+      }
+
+      document.getElementById("btnChecarDigitalLive")?.addEventListener("click", checarDigital);
+      document.getElementById("btnAtualizarIdsLive")?.addEventListener("click", refreshRegisteredIds);
+      document.getElementById("btnApagarEventosLive")?.addEventListener("click", apagarTodosEventos);
+      document.getElementById("btnApagarUsuariosIdsLive")?.addEventListener("click", apagarUsuariosEIds);
+
+      if (logEl) logEl.textContent = "Modo WAKE (GPIO4) — eventos vao ao Firestore sem esta pagina aberta.\n";
+      refreshRegisteredIds();
+      startMonitor();
+    })();
+  </script>
+</body>
+</html>
